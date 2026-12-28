@@ -1,0 +1,6 @@
+{
+  "name": "PRIMO PIZZERIA",
+  "description": "Experiência gastronômica completa da Primo Pizzeria em São Caetano do Sul. Cardápio interativo, montagem visual de pizza meio a meio, carrinho, finalização pelo WhatsApp e painel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

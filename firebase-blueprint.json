@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized administrator account granting access to store management and orders.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Menu Category",
+      "description": "Menu grouping such as traditional pizzas, specialty pizzas, sweet pizzas, drinks, and sides.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Menu Product",
+      "description": "Configurable pizza, drink, dessert, or accompaniment sold by Primo Pizzeria.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 360 },
+        "ingredients": { "type": "array" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "basePrice": { "type": "number" },
+        "pricesBySize": { "type": "object" },
+        "available": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isHalfHalfEligible": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "ingredients", "categoryId", "imageUrl", "basePrice", "available", "isFeatured", "isHalfHalfEligible", "isDemo", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "Store Configuration",
+      "description": "Global storefront settings, delivery fees, WhatsApp contact, sizes, crusts, extras, discounts, and half-and-half pricing rule.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "whatsappNumber": { "type": "string", "maxLength": 24, "pattern": "^[0-9+\\-()\\s]{0,24}$" },
+        "deliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "estimatedDeliveryTime": { "type": "string", "maxLength": 60 },
+        "halfHalfPricingRule": { "type": "string", "enum": ["highest", "average"] },
+        "openingHours": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "googleReviewsUrl": { "type": "string", "maxLength": 500 },
+        "isOpen": { "type": "boolean" },
+        "sizes": { "type": "array" },
+        "crusts": { "type": "array" },
+        "extras": { "type": "array" },
+        "discounts": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "address", "whatsappNumber", "deliveryFee", "halfHalfPricingRule", "openingHours", "isOpen", "sizes", "crusts", "extras", "discounts", "updatedAt"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Order placed through the storefront checkout and queued for restaurant review and WhatsApp handoff. Contains customer PII; read and management restricted strictly to admins.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 24, "pattern": "^[0-9+\\-()\\s]{8,24}$" },
+        "fulfillmentType": { "type": "string", "enum": ["entrega", "retirada"] },
+        "address": { "type": "string", "maxLength": 240 },
+        "number": { "type": "string", "maxLength": 30 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "reference": { "type": "string", "maxLength": 180 },
+        "paymentMethod": { "type": "string", "enum": ["pix_entrega", "cartao_entrega", "dinheiro"] },
+        "changeFor": { "type": "string", "maxLength": 40 },
+        "discountCode": { "type": "string", "maxLength": 40 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["novo", "confirmado", "preparo", "saiu_entrega", "concluido", "cancelado"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "customerName", "customerPhone", "fulfillmentType", "paymentMethod", "items", "subtotal", "deliveryFee", "discount", "total", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Registry of verified administrator UIDs with RBAC control over catalog, settings, and customer orders."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly readable menu categories, writable only by authenticated admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Publicly readable menu items, writable only by authenticated admins."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "StoreConfig" },
+      "description": "Publicly readable store configuration document (/config/store), writable only by authenticated admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders containing PII. Public creation permitted strictly with status='novo' and bounded schema. Reading, listing, updating, and deleting restricted strictly to verified admins."
+    }
+  }
+}
